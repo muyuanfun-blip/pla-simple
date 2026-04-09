@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生產工站分析系統</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0f172a; color: #e2e8f0; min-height: 100vh; }
+    #root { padding: 2rem; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { color: #60a5fa; margin-bottom: 2rem; font-size: 2rem; }
+    .card { background: #1e293b; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid #334155; }
+    .card h2 { color: #38bdf8; margin-bottom: 1rem; font-size: 1.25rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; }
+    .stat { background: #0f172a; padding: 1rem; border-radius: 8px; text-align: center; }
+    .stat-value { font-size: 2rem; font-weight: bold; color: #4ade80; }
+    .stat-label { color: #94a3b8; font-size: 0.875rem; margin-top: 0.5rem; }
+    .btn { background: #3b82f6; color: white; border: none; padding: 0.75rem 1.5rem; border-radius: 8px; cursor: pointer; font-size: 1rem; margin: 0.5rem 0; }
+    .btn:hover { background: #2563eb; }
+    .btn:disabled { background: #475569; cursor: not-allowed; }
+    input, select { width: 100%; padding: 0.75rem; border-radius: 8px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; margin: 0.5rem 0; font-size: 1rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: 0.75rem; text-align: left; border-bottom: 1px solid #334155; }
+    th { color: #60a5fa; font-weight: 600; }
+    .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+    .badge-success { background: #166534; color: #4ade80; }
+    .badge-warning { background: #854d0e; color: #fbbf24; }
+    .badge-error { background: #991b1b; color: #f87171; }
+    .loading { text-align: center; padding: 2rem; color: #60a5fa; }
+    .nav { display: flex; gap: 1rem; margin-bottom: 2rem; border-bottom: 1px solid #334155; padding-bottom: 1rem; }
+    .nav-btn { background: transparent; color: #94a3b8; border: none; padding: 0.5rem 1rem; cursor: pointer; font-size: 1rem; border-radius: 8px; }
+    .nav-btn.active { background: #1e293b; color: #60a5fa; }
+    .nav-btn:hover { background: #1e293b; color: #60a5fa; }
+    .form-group { margin-bottom: 1rem; }
+    .form-group label { display: block; color: #94a3b8; font-size: 0.875rem; margin-bottom: 0.5rem; }
+  </style>
+  <script type="module" crossorigin src="/assets/index-Ct5Sv-NA.js"></script>
+</head>
+<body>
+  <div id="root">
+    <div class="loading">載入中...</div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抽卡結果 - 水墨卡牌 RPG</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: #f4f1ea;
+            color: #2c2c2c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: url('https://www.transparenttextures.com/patterns/rice-paper-2.png'), linear-gradient(135deg, #1a1a1a, #2c2c2c);
+            border: 10px solid #333;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            color: #f4f1ea;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .title {
+            margin-top: 50px;
+            font-size: 28px;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        /* 抽卡結果網格 (2排5列) */
+        .gacha-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 50px;
+            padding: 0 15px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: #f4f1ea;
+            height: 100px;
+            border-radius: 5px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #2c2c2c;
+            position: relative;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* 稀有度框線與特效 */
+        .card.r { border: 2px solid #5a5a5a; }
+        .card.sr { border: 2px solid #8e2b2b; box-shadow: 0 0 10px #8e2b2b, inset 0 0 10px rgba(0,0,0,0.5); }
+        .card.ssr {
+            border: 2px solid #d4af37;
+            background: linear-gradient(135deg, #f4f1ea, #fff8d6);
+            box-shadow: 0 0 15px #d4af37, inset 0 0 10px rgba(0,0,0,0.3);
+            animation: pulse 1.5s infinite;
+        }
+
+        .rarity-badge {
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            font-size: 10px;
+            background: #2c2c2c;
+            color: #f4f1ea;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+
+        .card.sr .rarity-badge { background: #8e2b2b; }
+        .card.ssr .rarity-badge { background: #d4af37; color: #2c2c2c; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* 按鈕區 */
+        .btn-container {
+            position: absolute;
+            bottom: 50px;
+            display: flex;
+            gap: 20px;
+        }
+        .btn {
+            background: transparent;
+            border: 2px solid #f4f1ea;
+            color: #f4f1ea;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #f4f1ea; color: #2c2c2c; }
+
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <div class="title">喚靈結果</div>
+
+    <div class="gacha-grid">
+        <!-- 第 1 排 -->
+        <div class="card r"><div class="rarity-badge">R</div>史萊姆</div>
+        <div class="card r"><div class="rarity-badge">R</div>哥布林</div>
+        <div class="card sr"><div class="rarity-badge">SR</div>阿爾托</div>
+        <div class="card r"><div class="rarity-badge">R</div>史萊姆</div>
+        <div class="card r"><div class="rarity-badge">R</div>哥布林</div>
+
+        <!-- 第 2 排 -->
+        <div class="card r"><div class="rarity-badge">R</div>史萊姆</div>
+        <div class="card r"><div class="rarity-badge">R</div>史萊姆</div>
+        <div class="card r"><div class="rarity-badge">R</div>哥布林</div>
+        <div class="card ssr"><div class="rarity-badge">SSR</div>亞瑟</div>
+        <div class="card r"><div class="rarity-badge">R</div>史萊姆</div>
+    </div>
+
+    <div class="btn-container">
+        <button class="btn">確認</button>
+        <button class="btn">再次喚靈 (10抽)</button>
+    </div>
+</div>
+
+</body>
+</html>

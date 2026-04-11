@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>角色養成 - 水墨卡牌 RPG</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Microsoft JhengHei", sans-serif;
+            background-color: #f4f1ea;
+            color: #2c2c2c;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .phone-container {
+            width: 375px;
+            height: 812px;
+            background: url('https://www.transparenttextures.com/patterns/rice-paper-2.png'), #fbfaf8;
+            border: 10px solid #333;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .top-bar {
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #8e8a83;
+        }
+
+        .back-btn {
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .character-portrait {
+            height: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            background: radial-gradient(circle, rgba(142,43,43,0.1) 0%, rgba(244,241,234,0) 70%);
+            border-bottom: 3px dashed #8e8a83;
+            position: relative;
+        }
+
+        .char-name-stamp {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            border: 2px solid #8e2b2b;
+            color: #8e2b2b;
+            padding: 5px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            font-size: 24px;
+            font-weight: bold;
+            font-family: "標楷體", serif;
+            box-shadow: 2px 2px 0px rgba(142,43,43,0.3);
+        }
+
+        .info-panel {
+            padding: 20px;
+            flex: 1;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 18px;
+            border-bottom: 1px dotted #ccc;
+            padding-bottom: 5px;
+        }
+
+        .level-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #e8e4d9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #8e8a83;
+        }
+
+        .level-info {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .action-btn {
+            background: #2c2c2c;
+            color: #f4f1ea;
+            border: none;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .materials {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .material-item {
+            text-align: center;
+            font-size: 14px;
+        }
+        .material-icon {
+            width: 40px;
+            height: 40px;
+            background: #ccc;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #5a5a5a;
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-container">
+    <div class="top-bar">
+        <div class="back-btn">⬅ 返回</div>
+        <div style="font-weight: bold;">角色詳情</div>
+        <div>💰 45,000</div>
+    </div>
+
+    <div class="character-portrait">
+        <div class="char-name-stamp">劍士阿爾托</div>
+        <div style="margin-bottom: 20px; font-size: 60px; opacity: 0.2;">(水墨立繪)</div>
+    </div>
+
+    <div class="info-panel">
+        <div class="level-section">
+            <div class="level-info">Lv. 6 / 50</div>
+            <button class="action-btn">升級 (UP)</button>
+        </div>
+
+        <div class="stat-row">
+            <span>生命值 (HP)</span>
+            <span>1,150 <span style="color: #4CAF50; font-size: 14px;">(+150)</span></span>
+        </div>
+        <div class="stat-row">
+            <span>攻擊力 (ATK)</span>
+            <span>285 <span style="color: #4CAF50; font-size: 14px;">(+35)</span></span>
+        </div>
+        <div class="stat-row">
+            <span>速度 (SPD)</span>
+            <span>10</span>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <div style="text-align: center; margin-bottom: 10px; font-weight: bold;">升級需求材料</div>
+            <div class="materials">
+                <div class="material-item">
+                    <div class="material-icon">🧪</div>
+                    10 / 1 瓶
+                </div>
+                <div class="material-item">
+                    <div class="material-icon">💰</div>
+                    45k / 1k
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -132,3 +132,58 @@ app.post('/api/gacha/pull10', (req, res) => {
 app.listen(port, () => {
     console.log(`Backend Server listening at http://localhost:${port}`);
 });
+
+// --- Progression System ---
+
+// Mock Database arrays
+const usersDB = {
+    "testUser123": { soft_currency: 50000, exp_potions: 15 }
+};
+
+const userCharactersDB = {
+    "char_inst_1": { user_id: "testUser123", card_id: 1, name: "劍士阿爾托", level: 1, exp: 0, rarity: "SR" }
+};
+
+// Config
+const LEVEL_UP_COST = {
+    coins_per_level: 1000,
+    potions_per_level: 1
+};
+
+app.post('/api/character/levelup', (req, res) => {
+    const { userId, instanceId, levelsToUp } = req.body;
+
+    if (!userId || !instanceId || !levelsToUp) {
+        return res.status(400).json({ error: "Missing parameters." });
+    }
+
+    const user = usersDB[userId];
+    const character = userCharactersDB[instanceId];
+
+    if (!user || !character || character.user_id !== userId) {
+        return res.status(404).json({ error: "User or character not found." });
+    }
+
+    const totalCoinsCost = LEVEL_UP_COST.coins_per_level * levelsToUp;
+    const totalPotionsCost = LEVEL_UP_COST.potions_per_level * levelsToUp;
+
+    if (user.soft_currency < totalCoinsCost || user.exp_potions < totalPotionsCost) {
+        return res.status(400).json({ error: "Not enough resources." });
+    }
+
+    // Deduct resources
+    user.soft_currency -= totalCoinsCost;
+    user.exp_potions -= totalPotionsCost;
+
+    // Level up
+    character.level += levelsToUp;
+
+    // In a real app, base stats would be fetched and recalculated here based on the level.
+
+    res.json({
+        message: "Level up successful",
+        character: character,
+        remaining_currency: user.soft_currency,
+        remaining_potions: user.exp_potions
+    });
+});

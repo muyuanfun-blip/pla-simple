@@ -6,3 +6,4 @@ Assets/[Ii]gnore*
 /[Bb]uilds/
 /[Ll]ogs/
 /[Mm]emoryCaptures/
+node_modules/\npackage-lock.json
